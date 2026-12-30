@@ -1,0 +1,152 @@
+{
+  "generated_at": "2026-12-30 14:12:12",
+  "threat_level": "CRITICAL",
+  "message": "Potential attack detected: brute force, possible account compromise, privilege escalation",
+  "summary": "Correlated events indicate suspicious post-failure access or tampering activity.",
+  "suspected_ip": "192.168.1.50",
+  "tampered": false,
+  "findings": [
+    {
+      "severity": "WARNING",
+      "title": "Possible Brute Force Attack from 192.168.1.50",
+      "mitre_id": "T1110",
+      "mitre_name": "Brute Force",
+      "description": "6 failed login attempts within 10 minute(s).",
+      "ip": "192.168.1.50"
+    },
+    {
+      "severity": "HIGH",
+      "title": "Suspicious Login After Failures from 192.168.1.50",
+      "mitre_id": "T1078",
+      "mitre_name": "Valid Accounts",
+      "description": "Failed logins followed by a successful login within 10 minute(s).",
+      "ip": "192.168.1.50"
+    },
+    {
+      "severity": "HIGH",
+      "title": "Possible Privilege Escalation \u2014 ADMIN PRIVILEGE (ID 4672)",
+      "mitre_id": "T1078",
+      "mitre_name": "Valid Accounts (Privileged Logon)",
+      "description": "User admin from 192.168.1.50 at 2026-12-30 14:12:57.",
+      "ip": "192.168.1.50",
+      "user": "admin"
+    },
+    {
+      "severity": "HIGH",
+      "title": "Possible Privilege Escalation \u2014 GROUP MEMBERSHIP CHANGE (ID 4732)",
+      "mitre_id": "T1098",
+      "mitre_name": "Account Manipulation",
+      "description": "User admin from 192.168.1.50 at 2026-12-30 14:13:07.",
+      "ip": "192.168.1.50",
+      "user": "admin"
+    },
+    {
+      "severity": "HIGH",
+      "title": "Possible Privilege Escalation \u2014 DOMAIN GROUP CHANGE (ID 4728)",
+      "mitre_id": "T1098",
+      "mitre_name": "Account Manipulation",
+      "description": "User admin from 192.168.1.50 at 2026-12-30 14:13:17.",
+      "ip": "192.168.1.50",
+      "user": "admin"
+    }
+  ],
+  "events": [
+    {
+      "time": "2026-12-30 14:12:12",
+      "event": "LOGIN SUCCESS",
+      "event_id": 4624,
+      "user": "user1",
+      "ip": "192.168.1.10",
+      "detail": "Normal user login"
+    },
+    {
+      "time": "2026-12-30 14:12:22",
+      "event": "LOGIN SUCCESS",
+      "event_id": 4624,
+      "user": "user1",
+      "ip": "192.168.1.10",
+      "detail": "Normal user login"
+    },
+    {
+      "time": "2026-12-30 14:12:32",
+      "event": "LOGIN FAILED",
+      "event_id": 4625,
+      "user": "admin",
+      "ip": "192.168.1.50",
+      "detail": "Failed login attempt #1 \u2014 wrong password"
+    },
+    {
+      "time": "2026-12-30 14:12:33",
+      "event": "LOGIN FAILED",
+      "event_id": 4625,
+      "user": "admin",
+      "ip": "192.168.1.50",
+      "detail": "Failed login attempt #2 \u2014 wrong password"
+    },
+    {
+      "time": "2026-12-30 14:12:34",
+      "event": "LOGIN FAILED",
+      "event_id": 4625,
+      "user": "admin",
+      "ip": "192.168.1.50",
+      "detail": "Failed login attempt #3 \u2014 wrong password"
+    },
+    {
+      "time": "2026-12-30 14:12:35",
+      "event": "LOGIN FAILED",
+      "event_id": 4625,
+      "user": "admin",
+      "ip": "192.168.1.50",
+      "detail": "Failed login attempt #4 \u2014 wrong password"
+    },
+    {
+      "time": "2026-12-30 14:12:36",
+      "event": "LOGIN FAILED",
+      "event_id": 4625,
+      "user": "admin",
+      "ip": "192.168.1.50",
+      "detail": "Failed login attempt #5 \u2014 wrong password"
+    },
+    {
+      "time": "2026-12-30 14:12:37",
+      "event": "LOGIN FAILED",
+      "event_id": 4625,
+      "user": "admin",
+      "ip": "192.168.1.50",
+      "detail": "Failed login attempt #6 \u2014 wrong password"
+    },
+    {
+      "time": "2026-12-30 14:12:52",
+      "event": "LOGIN SUCCESS",
+      "event_id": 4624,
+      "user": "admin",
+      "ip": "192.168.1.50",
+      "detail": "Login succeeded after multiple failures \u2014 possible compromise"
+    },
+    {
+      "time": "2026-12-30 14:12:57",
+      "event": "ADMIN PRIVILEGE",
+      "event_id": 4672,
+      "user": "admin",
+      "ip": "192.168.1.50",
+      "detail": "Special privileges assigned to new logon. Privileges: SeDebugPrivilege, SeTcbPrivilege, SeBackupPrivilege. This indicates the account now has elevated token rights."
+    },
+    {
+      "time": "2026-12-30 14:13:07",
+      "event": "GROUP MEMBERSHIP CHANGE",
+      "event_id": 4732,
+      "user": "admin",
+      "ip": "192.168.1.50",
+      "detail": "A member was added to a security-enabled local group. Group: Administrators. Member added: admin. This grants full local system control."
+    },
+    {
+      "time": "2026-12-30 14:13:17",
+      "event": "DOMAIN GROUP CHANGE",
+      "event_id": 4728,
+      "user": "admin",
+      "ip": "192.168.1.50",
+      "detail": "A member was added to a security-enabled global group. Group: Domain Admins. Member added: admin. CRITICAL: This account now has domain-wide administrator access."
+    }
+  ],
+  "integrity_results": []
+}
